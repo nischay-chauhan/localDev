@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-"""
-LocalDev: The Autonomous Software House
+"""LocalDev: The Autonomous Software House."""
 
-A local AI software engineer that creates projects from natural language prompts.
-"""
-
-from graph import app
-from state import create_initial_state
+from src.localdev import app, create_initial_state
 
 
 def print_banner() -> None:

@@ -1,4 +1,4 @@
-"""Agent nodes for the LocalDev workflow."""
+"""Architect agent that plans the file structure."""
 
 import json
 from typing import List
@@ -8,22 +8,17 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 from pydantic import BaseModel, Field
 
-from state import DevState
+from ..state import DevState
 
 
 llm = ChatOllama(model="qwen2.5-coder", temperature=0)
 
 
 class FilePlan(BaseModel):
-    """Structured output for the architect's file plan."""
     files: List[str] = Field(description="List of filenames needed for the project")
 
 
 def architect_node(state: DevState) -> dict:
-    """
-    Architect agent that analyzes the task and creates a file plan.
-    Uses Pydantic parser for reliable JSON extraction.
-    """
     parser = PydanticOutputParser(pydantic_object=FilePlan)
     
     prompt = ChatPromptTemplate.from_template(
