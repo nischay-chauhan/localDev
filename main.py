@@ -7,10 +7,11 @@ from src.localdev.graph import save_graph_visualization
 
 def print_banner() -> None:
     print("\n" + "=" * 60)
-    print("LocalDev: The Autonomous Software House")
+    print("LocalDev v0.1 - The Autonomous Software House")
     print("=" * 60)
     print("Give me a task and I'll build it for you!")
-    print("All files will be saved to the 'output/' directory.\n")
+    print("All files will be saved to the 'output/' directory.")
+    print("Type 'quit' to exit.\n")
 
 
 def print_result(result: dict) -> None:
@@ -31,27 +32,35 @@ def print_result(result: dict) -> None:
         print(f"\nEncountered {result['error_count']} error(s) during generation")
 
 
+def run_dev(task: str) -> dict:
+    initial_state = create_initial_state(task)
+    return app.invoke(initial_state)
+
+
 def main() -> None:
     print_banner()
-    
     save_graph_visualization()
     
-    task = input("Enter your task (e.g., 'Create a Snake game in Python'): ").strip()
-    
-    if not task:
-        print("No task provided. Exiting.")
-        return
-    
-    print(f"\nStarting work on: {task}\n")
-    
-    initial_state = create_initial_state(task)
-    
-    try:
-        result = app.invoke(initial_state)
-        print_result(result)
-    except Exception as e:
-        print(f"\nError during execution: {e}")
-        raise
+    while True:
+        task = input("\nEnter your task (or 'quit'): ").strip()
+        
+        if task.lower() == "quit":
+            print("Goodbye!")
+            break
+        
+        if not task:
+            print("No task provided. Try again.")
+            continue
+        
+        print(f"\nStarting work on: {task}\n")
+        
+        try:
+            result = run_dev(task)
+            print_result(result)
+        except KeyboardInterrupt:
+            print("\n\nInterrupted by user.")
+        except Exception as e:
+            print(f"\nError during execution: {e}")
 
 
 if __name__ == "__main__":

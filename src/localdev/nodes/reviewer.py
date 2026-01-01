@@ -1,4 +1,4 @@
-"""Reviewer agent that critiques generated code."""
+"""Reviewer agent that critiques generated code with human-in-the-loop."""
 
 from langchain_community.chat_models import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
@@ -33,6 +33,17 @@ If issues: Respond with detailed feedback to fix (e.g., "Add import X; Fix loop 
     if "APPROVED" in feedback.upper():
         print(f"Review passed for {filename}")
         return {"review_feedback": None}
-    else:
-        print(f"Review feedback for {filename}: {feedback}")
-        return {"review_feedback": feedback, "error_count": 1}
+    
+    print(f"\nReview feedback for {filename}:\n{feedback}\n")
+    
+    # Human-in-the-loop: allow user to override
+    user_input = input("Accept AI feedback? (y/n/custom): ").strip().lower()
+    
+    if user_input == "n":
+        print("Overriding: Marking as approved.")
+        return {"review_feedback": None}
+    elif user_input not in ("y", ""):
+        feedback = user_input
+        print(f"Using custom feedback: {feedback}")
+    
+    return {"review_feedback": feedback, "error_count": 1}
