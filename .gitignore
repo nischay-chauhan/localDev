@@ -12,7 +12,17 @@ env/
 
 # Output files
 output/
-*.png
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
 
 # IDE
 .vscode/

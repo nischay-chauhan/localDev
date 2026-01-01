@@ -2,6 +2,7 @@
 """LocalDev: The Autonomous Software House."""
 
 from src.localdev import app, create_initial_state
+from src.localdev.graph import save_graph_visualization
 
 
 def print_banner() -> None:
@@ -24,7 +25,7 @@ def print_result(result: dict) -> None:
         print(f"Completed files: {result['completed_files']}")
         print("\nCheck the 'output/' folder for your files!")
     else:
-        print("\nNo files were generated yet.")
+        print("\nNo files were generated.")
     
     if result.get("error_count", 0) > 0:
         print(f"\nEncountered {result['error_count']} error(s) during generation")
@@ -32,6 +33,8 @@ def print_result(result: dict) -> None:
 
 def main() -> None:
     print_banner()
+    
+    save_graph_visualization()
     
     task = input("Enter your task (e.g., 'Create a Snake game in Python'): ").strip()
     
